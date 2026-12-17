@@ -151,6 +151,19 @@ footer .wrap{padding-block:0 32px;color:var(--mut);font-size:13px}
 footer .wrap{padding-bottom:96px}[id^="km-"]{scroll-margin-top:70px}}
 @media (max-width:560px){h1{font-size:20px}.say{flex-direction:column}.copy{align-self:flex-end}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== Giáng sinh (tự bật 1/12–5/1) ===== */
+.noel header.top{position:relative;overflow:hidden;background:linear-gradient(180deg,#7a1020,#b3162b 60%,#9c1226)}
+.noel header.top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2px),radial-gradient(circle,#fff 0 1.1px,transparent 1.5px),radial-gradient(circle,#fff 0 2.2px,transparent 2.6px);background-size:90px 70px,57px 63px,131px 97px;background-position:0 0,20px 30px,50px 10px;animation:snow 14s linear infinite}
+@keyframes snow{to{background-position:14px 70px,6px 93px,38px 107px}}
+.noel header.top .wrap{position:relative;padding-bottom:20px}
+.noel header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:radial-gradient(circle at 10px 4px,#ffd23f 0 3px,transparent 3.5px) 0 0/40px 9px,radial-gradient(circle at 30px 4px,#2fbf71 0 3px,transparent 3.5px) 0 0/40px 9px;border-top:2px solid rgba(255,255,255,.35);animation:lights 1.6s steps(1) infinite}
+@keyframes lights{50%{filter:hue-rotate(60deg) brightness(1.15)}}
+.noel header.top h1::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.3em;vertical-align:-.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 32c2-14 8-24 20-26 2 8 4 16 8 26z' fill='%23e62a3f'/%3E%3Crect x='3' y='29' width='34' height='8' rx='4' fill='%23fff'/%3E%3Ccircle cx='28' cy='6' r='4.5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+.noel .bnav{border-top:3px solid #c8182d}
+.noel-strip{display:none}
+.noel .noel-strip{display:block;background:linear-gradient(90deg,#0f6b3a,#17894d,#0f6b3a);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:4px 12px}
+@media (prefers-reduced-motion:reduce){.noel header.top::before,.noel header.top::after{animation:none}}
+
 [hidden]{display:none!important}.kps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:640px){.kps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .kp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}.kp>span{font-size:12px;color:var(--mut);font-weight:600}.kp>b{font-size:22px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}.kp>small{font-size:12px;color:var(--mut)}
 .pg{height:6px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:4px}.pg i{display:block;height:100%;background:var(--brand);border-radius:99px}
@@ -197,10 +210,11 @@ U.getRedirectResult(auth).catch(()=>{});
 dispatchEvent(new Event('fb-ready'))}
 </script></head><body>
 <div id="inapp" hidden style="background:#FFF3CD;color:#5A4300;padding:10px 16px;font-size:14px;line-height:1.45">Bạn đang mở trong Zalo/Facebook nên không đăng nhập Google được. Bấm <b>⋯</b> góc trên, chọn <b>Mở bằng trình duyệt</b> (Chrome/Safari).</div>
-<script>if(/Zalo|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent))document.getElementById('inapp').hidden=false</script><header class="top"><div class="wrap">
+<script>if(/Zalo|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent))document.getElementById('inapp').hidden=false</script><script>try{var _d=new Date(),_m=_d.getMonth()+1,_x=_d.getDate();if(_m==12||(_m==1&&_x<=5))document.documentElement.classList.add('noel')}catch(e){}</script><header class="top"><div class="wrap">
   <div><p class="kick">Nhà thuốc Long Châu · Khu vực 2 Miền Trung</p><h1>Sổ tay tư vấn vaccine</h1></div>
   <button type="button" class="me" id="meBtn">Thông tin của tôi</button> <button type="button" class="me" id="themeBtn" aria-label="Đổi nền sáng / tối"></button>
 </div></header>
+<div class="noel-strip">🎄 Giáng sinh an lành 🎁</div>
 <div class="bar"><div class="wrap">
   <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Tìm: zona, bầu, đắt quá, huyết áp, HPV…" autocomplete="off" aria-label="Tìm trong sổ tay"></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
